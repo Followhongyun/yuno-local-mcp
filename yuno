@@ -1,0 +1,50 @@
+#!/usr/bin/env sh
+set -eu
+SELF="$0"
+HOPS=0
+while [ -L "$SELF" ] && [ "$HOPS" -lt 16 ]; do
+  LINK_DIR="$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd)"
+  TARGET="$(readlink "$SELF")"
+  case "$TARGET" in
+    /*) SELF="$TARGET" ;;
+    *)  SELF="$LINK_DIR/$TARGET" ;;
+  esac
+  HOPS=$((HOPS + 1))
+done
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd)"
+
+NODE_BIN=""
+for cand in \
+  "$(command -v node 2>/dev/null || true)" \
+  "/opt/homebrew/bin/node" \
+  "/usr/local/bin/node" \
+  "$HOME/.volta/bin/node" \
+  "$HOME/.asdf/shims/node" \
+  "$HOME/.fnm/current/bin/node"
+do
+  if [ -n "$cand" ] && [ -x "$cand" ]; then
+    NODE_BIN="$cand"
+    break
+  fi
+done
+
+if [ -z "$NODE_BIN" ] && [ -d "$HOME/.nvm/versions/node" ]; then
+  NVM_CAND="$(ls -1 "$HOME/.nvm/versions/node" 2>/dev/null | sed 's/^v//' | sort -t. -k1,1nr -k2,2nr -k3,3nr | while IFS= read -r ver; do
+    for p in "$HOME/.nvm/versions/node/v$ver/bin/node" "$HOME/.nvm/versions/node/$ver/bin/node"; do
+      if [ -x "$p" ]; then
+        printf '%s\n' "$p"
+        break 2
+      fi
+    done
+  done || true)"
+  if [ -n "$NVM_CAND" ] && [ -x "$NVM_CAND" ]; then
+    NODE_BIN="$NVM_CAND"
+  fi
+fi
+
+if [ -z "$NODE_BIN" ]; then
+  echo "Error: Node.js (>= 20) is required to run yuno CLI. Install Node.js or add it to PATH." >&2
+  exit 127
+fi
+
+exec "$NODE_BIN" "$SCRIPT_DIR/yuno-cli.mjs" "$@"

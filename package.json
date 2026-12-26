@@ -1,0 +1,42 @@
+{
+  "name": "yuno-local-mcp",
+  "version": "2.2.35",
+  "description": "Zero-dependency local stdio MCP server (16 tools) and CLI for Yuno Desktop — route simulation, protocol outage diagnosis, per-app routing, and Fail-Closed AI CLI guard on macOS & Windows.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://getyuno.app/en/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Followhongyun/yuno-local-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Followhongyun/yuno-local-mcp/issues"
+  },
+  "bin": {
+    "yuno-local-mcp": "./server.mjs",
+    "yuno": "./yuno-cli.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "yuno-cli.mjs",
+    "yuno",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "claude-code",
+    "cursor",
+    "network-diagnostics",
+    "routing",
+    "macos",
+    "windows",
+    "yuno"
+  ]
+}
