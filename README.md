@@ -1,5 +1,7 @@
 # yuno-local-mcp
 
+[![Followhongyun/yuno-local-mcp MCP server](https://glama.ai/mcp/servers/Followhongyun/yuno-local-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Followhongyun/yuno-local-mcp)
+
 Zero-dependency local stdio **Model Context Protocol (MCP)** server (16 tools) and CLI for **[Yuno Desktop](https://getyuno.app/)** — native Swift (macOS 13+) and Rust (Windows 10/11) pure local desktop software for deterministic network routing, Zero-MITM L3/L4 Fail-Closed AI Guard, and protocol outage diagnostics.
 
 - **Docs & Playbook**: [getyuno.app/en/docs/mcp](https://getyuno.app/en/docs/mcp) ([中文文档](https://getyuno.app/zh/docs/mcp))
@@ -95,6 +97,15 @@ node ./yuno-cli.mjs speed --json
 ## Bundled Agent Skill (`SKILL.md`)
 
 This repo includes a ready-to-use [`SKILL.md`](./SKILL.md) compatible with Claude Code, Antigravity, Cursor, and Codex so coding agents automatically know how to run route simulations, verify Claude egress hygiene, and diagnose local outages safely.
+
+## Glama MCP Server Listing
+
+View `yuno-local-mcp` on [Glama MCP Servers](https://glama.ai/mcp/servers/Followhongyun/yuno-local-mcp) to:
+
+- browse all 16 local tools and check the server quality score
+- inspect tool definitions with [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![MCP Server](https://glama.ai/mcp/servers/Followhongyun/yuno-local-mcp/badge)](https://glama.ai/mcp/servers/Followhongyun/yuno-local-mcp)
 
 ## License
 
